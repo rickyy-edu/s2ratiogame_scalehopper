@@ -1,0 +1,53 @@
+:root { --safe: clamp(14px, 3.4vw, 44px); --play-size: max(18px, var(--ga-type-body)); }
+html, body { width: 100%; min-height: 100dvh; margin: 0; }
+body { font-size: var(--play-size); overscroll-behavior: none; }
+h1, h2, p { margin: 0; }
+.ga-button { transition-property: transform; }
+#stage { position: fixed; inset: 0; overflow: clip; isolation: isolate; }
+#stage > canvas, #objects { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#stage > canvas { display: block; }
+#objects { z-index: 2; }
+#mast { position: absolute; inset: var(--safe) var(--safe) auto; z-index: 4; pointer-events: none; }
+.target { position: absolute; translate: -50% -50%; pointer-events: auto; line-height: 1.1; }
+#ready, #end, #menu {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(440px, calc(100% - 2 * var(--safe)));
+  text-align: center;
+  padding: 20px;
+}
+#ready { bottom: clamp(28px, 14vh, 126px); translate: -50% 0; }
+#ready p, #end h2, #end p, #menu h2 { margin: 0 0 12px; }
+#end, #menu { top: 50%; background: color-mix(in srgb, var(--ga-surface) 88%, transparent); }
+#end h2, #menu h2 { font-size: var(--ga-type-title); line-height: 1.08; }
+#end button, #menu button { width: auto; text-align: center; margin: 3px; }
+#tally { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ga-space-xs); margin-block: 10px; }
+.measure { font-weight: var(--ga-weight); padding: var(--ga-space-xs); font-variant-numeric: tabular-nums; }
+.seal { margin: 0 auto 12px; width: 54px; height: 54px; border: var(--ga-border) solid var(--ga-ink); border-radius: var(--ga-radius-edge); background: var(--ga-success); position: relative; }
+.seal::before { content: ""; position: absolute; inset: 9px 20px 17px; border: solid var(--ga-surface); border-width: 0 4px 4px 0; rotate: 45deg; }
+[data-status="lost"] .seal { background: var(--ga-danger); }
+[data-status="lost"] .seal::before { inset: 23px 12px; border: 0; background: var(--ga-surface); rotate: 0deg; }
+html:is([data-ga-state="paused"], [data-ga-state="ended"]) #mast :is(h1, .subtitle, .goal) { visibility: hidden; }
+html:not([data-ga-state="playing"]) .ga-tutorial { visibility: hidden; }
+
+@media (max-height: 470px) {
+  #ready, #end, #menu { padding: 12px; }
+  #ready { bottom: 12px; }
+  .seal { width: 38px; height: 38px; margin-bottom: 8px; }
+  .seal::before { inset: 6px 14px 12px; }
+  [data-status="lost"] .seal::before { inset: 16px 8px; }
+}
+/* On a portrait phone the result card sits in the sky so the courier at the dock stays in view. */
+@media (max-width: 700px) and (min-height: 700px) {
+  #end { top: calc(var(--safe) + 58px); translate: -50% 0; padding: 12px 16px; }
+  #end .seal { width: 40px; height: 40px; margin-bottom: 6px; }
+  #end .seal::before { inset: 6px 15px 13px; }
+  [data-status="lost"] #end .seal::before { inset: 17px 8px; }
+  #end h2, #end p { margin-bottom: 8px; }
+  #tally { margin-block: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+}

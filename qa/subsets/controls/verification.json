@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "game": "scale-hopper",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-11T08:54:13.319Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "controls": {
+      "status": "PASS",
+      "summary": "start, pause, resume, reset and their keys agree with the state",
+      "details": {
+        "first": {
+          "state": "ready",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              13
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "idle": {
+          "state": "ready",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              13
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "started": {
+          "state": "playing",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              13
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "paused": {
+          "state": "paused",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              13
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "resumed": {
+          "state": "playing",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              13
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "repaused": {
+          "state": "paused",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              13
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "reset": {
+          "state": "ready",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              13
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "keyStart": {
+          "state": "playing",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              13
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "keyPause": {
+          "state": "paused",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              13
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "keyReset": {
+          "state": "ready",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              13
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        }
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:b206b4554866cd44219e06d3b77f721b3d9ee0a53965fcae6b52c00d5fa9e08f",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:b206b4554866cd44219e06d3b77f721b3d9ee0a53965fcae6b52c00d5fa9e08f"
+  },
+  "reportFile": "qa/subsets/controls/verification.json",
+  "savedFullReport": null
+}

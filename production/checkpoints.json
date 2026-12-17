@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "game": "scale-hopper",
+  "decisions": [
+    {
+      "stage": "greybox",
+      "source": "game/index.html",
+      "revision": "2c3e55e58822b242f48a7745b1a0d9f3b972772a02565526a5e966a78d79d32d",
+      "verdict": "revise",
+      "note": "add some blocks that exactly need the character to be a specific height to pass through; make character model and object graphics much higher quality like classic 16-bit Mario",
+      "at": "2026-12-11T08:12:32.406Z",
+      "buildDigest": "sha256:7077901265f84b7cf7c1d9b44a8c62bdb75800ac889bc64bd56d74db5cf90131"
+    }
+  ]
+}

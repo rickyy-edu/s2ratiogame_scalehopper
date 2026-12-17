@@ -1,0 +1,170 @@
+{
+  "assets": [
+    {
+      "path": "style-cozy-pixel/display.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/silkscreen/about",
+        "author": "Silkscreen Project Authors",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/silkscreen@5.3.0/files/silkscreen-latin-400-normal.woff2",
+        "sha256": "e6c72ea4702249202bcdd79d3343057e4e25ef1f04e3fcffd8602ab53b40b4cc",
+        "at": "2026-12-11T04:05:06.462Z"
+      }
+    },
+    {
+      "path": "style-cozy-pixel/OFL.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/silkscreen/about",
+        "author": "Silkscreen Project Authors",
+        "license": "OFL-1.1",
+        "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/silkscreen@5.3.0/LICENSE",
+        "sha256": "5e647e94c4b72dc6c92dabfabb3c32225fbeff0f5f9e38db93c118b5bcb85d0c",
+        "at": "2026-12-11T04:05:06.464Z"
+      }
+    },
+    {
+      "path": "style-cozy-pixel/contact.ogg",
+      "kind": "audio",
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/impact-sounds",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/OmniTender-Systems/game-audio-assets/378269191f4219775f113d52dcf7ce7d5c810b5f/vendor/kenney/impact-sounds/Audio/impactPlate_light_001.ogg",
+        "sha256": "947915c2eb6ac57ee08fd3a48b297fd108d69abc72076e79882c21cad0eef56e",
+        "at": "2026-12-11T04:05:06.465Z"
+      }
+    },
+    {
+      "path": "style-cozy-pixel/CC0.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/impact-sounds",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/OmniTender-Systems/game-audio-assets/378269191f4219775f113d52dcf7ce7d5c810b5f/vendor/kenney/impact-sounds/License.txt",
+        "sha256": "b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db",
+        "at": "2026-12-11T04:05:06.466Z"
+      }
+    },
+    {
+      "path": "style-cozy-pixel/food-7.png",
+      "kind": "tile",
+      "size": {
+        "w": 18,
+        "h": 18
+      },
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/pixel-platformer-food-expansion",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Pixel%20Platformer%20Food%20Expansion/Tiles/tile_0007.png",
+        "sha256": "30fa6afc467d55e8466283fabbe8cbbf126fa34f48cfe3f388bbb66abec45397",
+        "at": "2026-12-11T04:05:06.468Z"
+      }
+    },
+    {
+      "path": "style-cozy-pixel/food-9.png",
+      "kind": "sprite",
+      "size": {
+        "w": 18,
+        "h": 18
+      },
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/pixel-platformer-food-expansion",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Pixel%20Platformer%20Food%20Expansion/Tiles/tile_0009.png",
+        "sha256": "8c6f2f8ea4754136d069780d95d88f3fdeae962a0e703e1d6cb807bbd263f39c",
+        "at": "2026-12-11T04:05:06.470Z"
+      }
+    },
+    {
+      "path": "style-cozy-pixel/food-15.png",
+      "kind": "sprite",
+      "size": {
+        "w": 18,
+        "h": 18
+      },
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/pixel-platformer-food-expansion",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Pixel%20Platformer%20Food%20Expansion/Tiles/tile_0015.png",
+        "sha256": "0b75868c2169c3ea354c60c9bf082fbe198924a49b43ba36dd24808e42f28322",
+        "at": "2026-12-11T04:05:06.471Z"
+      }
+    },
+    {
+      "path": "style-cozy-pixel/food-26.png",
+      "kind": "tile",
+      "size": {
+        "w": 18,
+        "h": 18
+      },
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/pixel-platformer-food-expansion",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Pixel%20Platformer%20Food%20Expansion/Tiles/tile_0026.png",
+        "sha256": "1beeb49c626ed45f270a7b26e43c0beb2eb06daeece423a70a240edcf2a8c47b",
+        "at": "2026-12-11T04:05:06.473Z"
+      }
+    },
+    {
+      "path": "style-cozy-pixel/food-108.png",
+      "kind": "sprite",
+      "size": {
+        "w": 18,
+        "h": 18
+      },
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/pixel-platformer-food-expansion",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/shorepine/kenney/3694c6879e487c108f55677be7dd2ca75b07cc3b/2d/Pixel%20Platformer%20Food%20Expansion/Tiles/tile_0108.png",
+        "sha256": "9822b54b14385974d20c0c9e2a153984323300a4f8e5aa311a1255e3c6812b73",
+        "at": "2026-12-11T04:05:06.474Z"
+      }
+    },
+    {
+      "path": "style-cozy-pixel/art-cc0.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://kenney.nl/assets/pixel-platformer-food-expansion",
+        "author": "Kenney Vleugels",
+        "license": "CC0-1.0",
+        "downloadUrl": "https://raw.githubusercontent.com/spdx/license-list-data/v3.26.0/text/CC0-1.0.txt",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+        "at": "2026-12-11T04:05:06.475Z"
+      }
+    },
+    {
+      "path": "gen/keyart.png",
+      "kind": "background",
+      "size": {
+        "w": 1344,
+        "h": 756
+      },
+      "anchor": true,
+      "source": {
+        "kind": "generated",
+        "provider": "image-generator",
+        "prompt": "Art for the original browser game Scale Hopper, about Enlarge and reduce a Cozy Pixel side-scrolling hero's height by ratio to slip through low stone holes, smash cracked brick walls, and sprint through timed gates.. No text, letters, numbers, logos, signatures or watermarks anywhere, including on signs, books, screens and clothing. Do not imitate any named studio, film, game or artist.\n\nCanvas: 1536×1024 or larger, landscape.\n\nOne full-bleed cinematic illustration, landscape 3:2. The hero and the game's main action in the foreground, in the key light; the world of the game behind them in clear depth layers: foreground framing, mid-ground action, background landmark. Strong value structure: the focal point has the highest contrast in the frame; the background recedes in atmosphere. Keep the upper third calm enough for a title to sit on it later; draw no title.\n\nStyle, strict and original: Crisp 16-bit pixel art on a strict integer pixel grid with nearest-neighbor edges, warm daylight color ramps, parallax grassy hills, and chunky sprite silhouettes.. Bold platformer readability: stout 2-head-tall pixel adventurer whose whole silhouette scales smoothly from tiny nimble sprite to towering giant, chunky masonry brick blocks with bright yellow fracture cracks, carved stone tunnel arches with tick-marked height posts, and striped iron timed gates.. Line: 1-pixel deep espresso-plum outlines (#261a24) around hero, bricks, stone arches, and UI chips; softer warm umber seams (#5c3a28) inside mortar and grass tufts.. Shading: 3-step hue-shifted pixel cel shading (warm sunlit cream highlight, rich midtone, cool indigo-umber shadow) with crisp pixel highlights on brass dial, bricks, and clouds.. Texture: Staggered terracotta brick mortar courses, mossy stone lintels, layered emerald grass tufts, floating pixel cloud puffs, and bright sunlit sky gradients in discrete pixel bands..\nLight: Bright warm midday sunshine from upper-left (#fff6d6), highlighting the tops of grass platforms, stone arches, brick walls, and the hero's red cap.; Soft sky-blue bounce light (#9ad4f5) on shadow edges and warm golden gleam (#f2c14e) around brass ratio rings and collectible stars..\nPalette, use only these hues with their light and dark ramps: sky-azure #7cc6e8, cloud-cream #fff9eb, meadow-green #5da657, brick-terracotta #c45b3b, stone-slate #7d7985, deep-outline #261a24, hero-crimson #d93b48, brass-gold #e8b931, ui-parchment #fbf6e9.\nCamera: Classic side-scrolling 2D platformer camera following the hero smoothly from left to right across the brick-and-meadow course, keeping upcoming holes, cracked brick walls, height rulers, and the flagpole clearly framed ahead.. Detail: Highest contrast and pixel detail on the hero, height ruler posts, low stone tunnel openings, glowing cracked brick walls, and bottom ratio-scaling cards; soft low-contrast pastel hills and clouds in the distant parallax background..\nNever: copyrighted characters, logos, or green warp pipes copied from commercial games; neon sci-fi UI or dark unreadable backgrounds; text-heavy panels or quiz dialogs covering the platforming action; blurry anti-aliased brushwork or noisy patterns behind height numbers.\n\nScene: A cheerful sunlit 16-bit side-scrolling pixel art kingdom vista with banded azure sky, cream clouds, upper-left sunbeams, layered emerald hills, a distant terracotta-and-stone castle, and an open meadow foreground.",
+        "license": "image-generator terms",
+        "at": "2026-12-11T04:06:48.939Z"
+      }
+    }
+  ]
+}

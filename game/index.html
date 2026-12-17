@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-pack="cozy-pixel" data-ga-flow="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Scale Hopper</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="scene.css">
+</head>
+<body>
+  <div id="viewport">
+    <main data-ga-world data-ga-art-stage id="stage">
+      <canvas id="world" width="1280" height="800" aria-label="Scale Hopper game world"></canvas>
+
+      <!-- Minimal Floating Status Chips (Top Left — Zero Word Clutter) -->
+      <div id="hud-strip" data-ga-hud="critical">
+        <div class="chip" id="chip-hearts" data-ga-meter="hearts" data-ga-min="0" data-ga-max="3" data-ga-threshold="1" data-ga-fail="below" data-ga-meter-label="Hearts">
+          <span class="hearts" id="val-hearts">♥♥♥</span>
+        </div>
+        <div class="chip" id="chip-size" data-ga-meter="height" data-ga-min="20" data-ga-max="240" data-ga-threshold="20" data-ga-fail="below" data-ga-meter-label="Size">
+          <span aria-hidden="true">↕</span>
+          <span id="val-height">60 cm</span>
+        </div>
+        <div class="chip" id="chip-speed">
+          <span aria-hidden="true">⚡</span>
+          <span id="val-speed">5 m/s</span>
+        </div>
+        <div class="chip" id="chip-charges" data-ga-meter="charges" data-ga-min="0" data-ga-max="35" data-ga-threshold="2" data-ga-fail="below" data-ga-meter-label="Charges" data-ga-deadline="round">
+          <span aria-hidden="true">✦</span>
+          <span id="val-charges">16</span>
+        </div>
+        <div class="chip" id="chip-progress" data-ga-meter="cleared" data-ga-min="0" data-ga-max="7" data-ga-threshold="7" data-ga-fail="below" data-ga-meter-label="Cleared">
+          <span aria-hidden="true">⚑</span>
+          <span id="val-progress">0/7</span>
+        </div>
+        <div class="chip" id="chip-timer">
+          <span aria-hidden="true">⏱</span>
+          <span id="val-timer">00:00</span>
+        </div>
+        <div class="chip" id="chip-coins">
+          <span class="coin-dot" aria-hidden="true"></span>
+          <span id="val-coins">0</span>
+        </div>
+        <button type="button" class="chip chip-btn" id="btn-help" aria-label="Show guided demo">?</button>
+        <button type="button" class="chip chip-btn" id="btn-pad" aria-label="Toggle touch controller" aria-pressed="false">🎮</button>
+        <button type="button" class="chip chip-btn" id="btn-sound" aria-label="Toggle sound" aria-pressed="true">🔊</button>
+        <button type="button" class="chip chip-btn chip-pause" id="pause" data-ga-ui="pause" aria-label="Pause">Pause</button>
+      </div>
+
+      <!-- Interactive Demo Guide Bar (Visible only during Demo or ? Help) -->
+      <div id="demo-bar" class="px-box" aria-live="polite" hidden>
+        <span class="demo-tag">DEMO</span>
+        <span id="demo-text">Click 1 : 2 to shrink to 30 cm!</span>
+        <button type="button" class="demo-skip" id="btn-skip-demo">Skip</button>
+      </div>
+
+      <!-- Brief 2-3 Word Pop-up Toast -->
+      <div id="news" data-ga-feedback aria-live="polite" hidden></div>
+
+      <!-- iPad / Tablet Virtual Touch Controller (Worlds 1 & 2) -->
+      <div id="touch-controls" hidden>
+        <div class="pad-group">
+          <button type="button" class="pad-btn" id="btn-pad-left" aria-label="Move Left">◀</button>
+          <button type="button" class="pad-btn" id="btn-pad-right" aria-label="Move Right">▶</button>
+        </div>
+        <button type="button" class="pad-btn pad-jump" id="btn-pad-jump" aria-label="Jump">↑ JUMP</button>
+      </div>
+
+      <!-- Bottom Ratio / Ingredient Scaling Belt + Boss Weapon Switch + Go Button -->
+      <div id="objects">
+        <div id="gear-dock" hidden>
+          <button type="button" class="gear-btn active" id="btn-gear-shield" data-ga-action="toggle-gear" aria-pressed="true">🛡 Reflective Shield [Q]</button>
+          <button type="button" class="gear-btn" id="btn-gear-gloves" data-ga-action="toggle-gear" aria-pressed="false">🧤 Absorb Gloves [E]</button>
+        </div>
+        <div id="ratio-dock">
+          <button type="button" class="ratio-btn" id="btn-scale-0" data-ga-action="scale-0" data-ga-world-object="scale-0" aria-label="Scale ratio 1">1 : 2</button>
+          <button type="button" class="ratio-btn" id="btn-scale-1" data-ga-action="scale-1" data-ga-world-object="scale-1" aria-label="Scale ratio 2">2 : 1</button>
+          <button type="button" class="ratio-btn" id="btn-scale-2" data-ga-action="scale-2" data-ga-world-object="scale-2" aria-label="Scale ratio 3">2 : 3</button>
+          <button type="button" class="ratio-btn" id="btn-scale-3" data-ga-action="scale-3" data-ga-world-object="scale-3" aria-label="Scale ratio 4">3 : 2</button>
+          <button type="button" class="go-btn" id="btn-advance" data-ga-action="advance" data-ga-world-object="advance" aria-label="Go forward">Go →</button>
+        </div>
+      </div>
+
+      <!-- Front-Page Overworld Map (Full 1280x800 Interactive Map with Progressive World Unlocking) -->
+      <section id="ready" class="map-screen" data-ga-run-ready role="dialog" aria-modal="true" aria-labelledby="ready-title">
+        <img class="map-bg" src="assets/gen/overworld-map.png" alt="Scale Hopper Adventure World Map">
+        <canvas id="map-fx" width="1280" height="800" aria-hidden="true"></canvas>
+        <div class="map-header px-box">
+          <h1 id="ready-title" data-ga-copy="title">Scale Hopper · World Map</h1>
+          <p class="map-sub" id="ready-goal" data-ga-goal>Clear each world in order to unlock the Boss Castle!</p>
+        </div>
+        <button type="button" class="chip chip-btn map-unlock-btn" id="btn-unlock-all" title="Toggle unlock all worlds for teacher preview">🔓 Unlock All</button>
+
+        <div id="map-nodes" role="group" aria-label="Select world on map"></div>
+        <img id="map-hero" src="assets/gen/hero-idle.png" alt="" aria-hidden="true">
+
+        <div id="map-footer" class="px-box">
+          <div class="mf-info">
+            <div class="mf-title" id="mf-world-name">World 1 · Sunlit Meadow</div>
+            <div class="mf-desc" id="mf-world-sub">7 Blocks · Resize Hero by Ratio (cm)</div>
+            <div class="mf-meta" id="ready-rules">Move: Arrow Keys / A D · Jump: Space · Ratios / Items: keys 1–4 · Boss Weapon: Q / E.</div>
+          </div>
+          <div class="mf-actions">
+            <button type="button" class="modal-btn primary" id="start" data-primary data-ga-ui="start">Start Demo</button>
+            <button type="button" class="modal-btn" id="start-nodemo">Play Now</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Per-World Guidelines Window (shown before play begins in each world) -->
+      <section id="guide" class="modal modal-guide px-box" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+        <div class="guide-head">
+          <span class="guide-badge" id="guide-badge">WORLD 1</span>
+          <span class="guide-star-hint" id="guide-star-hint">3★ ≤ 55s &amp; Full ♥</span>
+        </div>
+        <h2 id="guide-title">World 1 · Sunlit Meadow</h2>
+        <p class="guide-sub" id="guide-sub">7 Blocks · Resize Hero by Ratio</p>
+        <ul class="guide-list" id="guide-list"></ul>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn primary" id="btn-guide-go">Let's Go! →</button>
+        </div>
+      </section>
+
+      <!-- Pause Screen -->
+      <section id="menu" class="modal px-box" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+        <h2 id="pause-title">Paused</h2>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn primary" id="resume" data-primary data-ga-ui="resume">Resume</button>
+          <button type="button" class="modal-btn" id="btn-pause-guide">Guidelines</button>
+          <button type="button" class="modal-btn" id="reset" data-ga-ui="reset">World Map</button>
+        </div>
+      </section>
+
+      <!-- Result Screen with Timer, Star Targets, Next World Unlock & Last-5-Runs History -->
+      <section id="end" class="modal px-box" role="dialog" aria-modal="true" aria-labelledby="end-title" hidden>
+        <h2 id="end-title">Stage Clear!</h2>
+        <p class="modal-goal" id="end-cause" data-ga-cause></p>
+        <p class="star-target-note" id="star-target-note"></p>
+        <div class="tally" id="tally"></div>
+        <p class="history-label" id="history-label" data-ga-history-label>Last 5 runs</p>
+        <ol class="run-history" id="run-history" data-ga-history></ol>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn primary" id="btn-next-world" hidden>Next World →</button>
+          <button type="button" class="modal-btn primary" id="restart" data-primary data-ga-ui="restart">Play Again</button>
+          <button type="button" class="modal-btn" id="end-reset" data-ga-ui="reset">World Map</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="ga-kernel.js"></script>
+  <script src="rules.js"></script>
+  <script type="module" src="shell.js"></script>
+</body>
+</html>

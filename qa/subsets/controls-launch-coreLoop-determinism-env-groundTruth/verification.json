@@ -1,0 +1,1096 @@
+{
+  "version": 1,
+  "game": "scale-hopper",
+  "gameVersion": "0.1.0",
+  "at": "2026-12-16T08:08:52.704Z",
+  "scope": "subset",
+  "status": "PASS",
+  "suites": {
+    "controls": {
+      "status": "PASS",
+      "summary": "start, pause, resume, reset and their keys agree with the state",
+      "details": {
+        "first": {
+          "state": "ready",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              16
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "idle": {
+          "state": "ready",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              16
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "started": {
+          "state": "playing",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              16
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "paused": {
+          "state": "paused",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              16
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "resumed": {
+          "state": "playing",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              16
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "repaused": {
+          "state": "paused",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              16
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "reset": {
+          "state": "ready",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              16
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "keyStart": {
+          "state": "playing",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              16
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "keyPause": {
+          "state": "paused",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              16
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        },
+        "keyReset": {
+          "state": "ready",
+          "meters": [
+            [
+              "hearts",
+              3
+            ],
+            [
+              "height",
+              60
+            ],
+            [
+              "charges",
+              16
+            ],
+            [
+              "cleared",
+              null
+            ]
+          ],
+          "turn": null,
+          "status": "playing"
+        }
+      }
+    },
+    "launch": {
+      "status": "PASS",
+      "summary": "loads, API complete, no errors · Package layout WARNING: brief.md, design/art-bible.json, design/art-prompts/keyart.txt, production/checkpoints.json, tests/rules.test.mjs · Fix: Move these files outside the game package. Use --evidence-dir for verification evidence.",
+      "details": {
+        "url": "http://127.0.0.1:53247/game/index.html?seed=1",
+        "errors": [],
+        "api": {
+          "missing": [],
+          "json": true,
+          "status": "playing",
+          "n": 6,
+          "idle": 1,
+          "noId": 0
+        },
+        "packageLayout": {
+          "status": "WARNING",
+          "processPaths": [
+            "brief.md",
+            "design/art-bible.json",
+            "design/art-prompts/keyart.txt",
+            "production/checkpoints.json",
+            "tests/rules.test.mjs"
+          ],
+          "fix": "Move these files outside the game package. Use --evidence-dir for verification evidence."
+        }
+      }
+    },
+    "coreLoop": {
+      "status": "PASS",
+      "summary": "58 episodes ran clean, 58 reached an ending",
+      "details": {
+        "episodes": 58,
+        "ended": 58
+      }
+    },
+    "determinism": {
+      "status": "PASS",
+      "summary": "5 games (57 actions) replayed identically step by step",
+      "details": {
+        "diffs": [],
+        "steps": 57
+      }
+    },
+    "env": {
+      "status": "PASS",
+      "summary": "RL environment: trains ratio-size-platforming; 12 tasks verified across difficulty 0–2, difficulty window passed, no leaks, headless = browser over 17 steps",
+      "details": {
+        "problems": [],
+        "leak": {
+          "pass": true,
+          "variants": 1,
+          "leaks": []
+        },
+        "tasks": [
+          {
+            "seed": 100000,
+            "split": "train",
+            "difficulty": 0,
+            "scenario": "solo",
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 194,
+              "metrics": {
+                "completed": 1,
+                "failed": 3,
+                "target": 1,
+                "hearts": 9,
+                "chargesLeft": 11,
+                "coins": 15
+              }
+            }
+          },
+          {
+            "seed": 100000,
+            "split": "train",
+            "difficulty": 1,
+            "scenario": "solo",
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 58,
+              "metrics": {
+                "completed": 1,
+                "failed": 3,
+                "target": 7,
+                "hearts": 0,
+                "chargesLeft": 9,
+                "coins": 22
+              }
+            }
+          },
+          {
+            "seed": 100000,
+            "split": "train",
+            "difficulty": 2,
+            "scenario": "solo",
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 42,
+              "metrics": {
+                "completed": 1,
+                "failed": 3,
+                "target": 7,
+                "hearts": 0,
+                "chargesLeft": 5,
+                "coins": 22
+              }
+            }
+          },
+          {
+            "seed": 100001,
+            "split": "train",
+            "difficulty": 0,
+            "scenario": "solo",
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 224,
+              "metrics": {
+                "completed": 1,
+                "failed": 1,
+                "target": 1,
+                "hearts": 11,
+                "chargesLeft": 11,
+                "coins": 15
+              }
+            }
+          },
+          {
+            "seed": 100001,
+            "split": "train",
+            "difficulty": 1,
+            "scenario": "solo",
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 30,
+              "metrics": {
+                "completed": 1,
+                "failed": 2,
+                "target": 7,
+                "hearts": 1,
+                "chargesLeft": 0,
+                "coins": 15
+              }
+            }
+          },
+          {
+            "seed": 100001,
+            "split": "train",
+            "difficulty": 2,
+            "scenario": "solo",
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 15,
+              "metrics": {
+                "completed": 0,
+                "failed": 2,
+                "target": 7,
+                "hearts": 1,
+                "chargesLeft": 0,
+                "coins": 0
+              }
+            }
+          },
+          {
+            "seed": 400000,
+            "split": "heldout",
+            "difficulty": 0,
+            "scenario": "solo",
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 263,
+              "metrics": {
+                "completed": 1,
+                "failed": 0,
+                "target": 1,
+                "hearts": 12,
+                "chargesLeft": 17,
+                "coins": 15
+              }
+            }
+          },
+          {
+            "seed": 400000,
+            "split": "heldout",
+            "difficulty": 1,
+            "scenario": "solo",
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 30,
+              "metrics": {
+                "completed": 0,
+                "failed": 1,
+                "target": 7,
+                "hearts": 2,
+                "chargesLeft": 0,
+                "coins": 0
+              }
+            }
+          },
+          {
+            "seed": 400000,
+            "split": "heldout",
+            "difficulty": 2,
+            "scenario": "solo",
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 30,
+              "metrics": {
+                "completed": 0,
+                "failed": 1,
+                "target": 7,
+                "hearts": 2,
+                "chargesLeft": 0,
+                "coins": 0
+              }
+            }
+          },
+          {
+            "seed": 400001,
+            "split": "heldout",
+            "difficulty": 0,
+            "scenario": "solo",
+            "result": {
+              "success": true,
+              "outcome": "won",
+              "score": 255,
+              "metrics": {
+                "completed": 1,
+                "failed": 0,
+                "target": 1,
+                "hearts": 12,
+                "chargesLeft": 15,
+                "coins": 15
+              }
+            }
+          },
+          {
+            "seed": 400001,
+            "split": "heldout",
+            "difficulty": 1,
+            "scenario": "solo",
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 4,
+              "metrics": {
+                "completed": 0,
+                "failed": 3,
+                "target": 7,
+                "hearts": 0,
+                "chargesLeft": 1,
+                "coins": 0
+              }
+            }
+          },
+          {
+            "seed": 400001,
+            "split": "heldout",
+            "difficulty": 2,
+            "scenario": "solo",
+            "result": {
+              "success": false,
+              "outcome": "lost",
+              "score": 30,
+              "metrics": {
+                "completed": 0,
+                "failed": 1,
+                "target": 7,
+                "hearts": 2,
+                "chargesLeft": 0,
+                "coins": 0
+              }
+            }
+          }
+        ],
+        "windows": [
+          {
+            "pass": true,
+            "scenario": "solo",
+            "split": "heldout",
+            "seats": [
+              "player"
+            ],
+            "curves": {
+              "random": [
+                {
+                  "difficulty": 0,
+                  "n": 16,
+                  "wins": 10,
+                  "rate": 0.625,
+                  "interval": [
+                    0.38641040545502714,
+                    0.8151876744113636
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 10
+                    }
+                  }
+                },
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                }
+              ],
+              "greedy": [
+                {
+                  "difficulty": 0,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                },
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                }
+              ],
+              "informed": [
+                {
+                  "difficulty": 0,
+                  "n": 16,
+                  "wins": 16,
+                  "rate": 1,
+                  "interval": [
+                    0.8063923194655637,
+                    1
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 16
+                    }
+                  }
+                },
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 15,
+                  "rate": 0.9375,
+                  "interval": [
+                    0.7167126242970107,
+                    0.9888806552353576
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 15
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 14,
+                  "rate": 0.875,
+                  "interval": [
+                    0.639771727342413,
+                    0.9650225122567595
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 14
+                    }
+                  }
+                }
+              ],
+              "trainedInformed": [
+                {
+                  "difficulty": 0,
+                  "n": 16,
+                  "wins": 16,
+                  "rate": 1,
+                  "interval": [
+                    0.8063923194655637,
+                    1
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 16
+                    }
+                  }
+                },
+                {
+                  "difficulty": 1,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                },
+                {
+                  "difficulty": 2,
+                  "n": 16,
+                  "wins": 0,
+                  "rate": 0,
+                  "interval": [
+                    0,
+                    0.1936076805344365
+                  ],
+                  "bySeat": {
+                    "player": {
+                      "n": 16,
+                      "wins": 0
+                    }
+                  }
+                }
+              ]
+            },
+            "witnesses": [
+              {
+                "policy": "random",
+                "difficulty": 0,
+                "rate": 0.625,
+                "decline": {
+                  "easier": 0,
+                  "harder": 2,
+                  "easierOnly": 10,
+                  "harderOnly": 0,
+                  "pValue": 0.001953125
+                }
+              }
+            ],
+            "competence": {
+              "informedOnly": 35,
+              "randomOnly": 0,
+              "pValue": 5.820766091346741e-11
+            },
+            "policySources": {
+              "random": "legal-random",
+              "greedy": "train-only immediate rewards",
+              "informed": "agents/informed.mjs",
+              "trainedInformed": "train-only verifier outcomes"
+            },
+            "declaredInformed": {
+              "file": "agents/informed.mjs",
+              "measurement": "curves.informed"
+            },
+            "band": [
+              0.2,
+              0.8
+            ],
+            "trainEpisodes": 48,
+            "heldoutEpisodesPerPolicyPerTier": 16,
+            "maxSteps": 600,
+            "elapsedMs": 946
+          }
+        ],
+        "window": {
+          "pass": true,
+          "scenario": "solo",
+          "split": "heldout",
+          "seats": [
+            "player"
+          ],
+          "curves": {
+            "random": [
+              {
+                "difficulty": 0,
+                "n": 16,
+                "wins": 10,
+                "rate": 0.625,
+                "interval": [
+                  0.38641040545502714,
+                  0.8151876744113636
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 10
+                  }
+                }
+              },
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              }
+            ],
+            "greedy": [
+              {
+                "difficulty": 0,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              },
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              }
+            ],
+            "informed": [
+              {
+                "difficulty": 0,
+                "n": 16,
+                "wins": 16,
+                "rate": 1,
+                "interval": [
+                  0.8063923194655637,
+                  1
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 16
+                  }
+                }
+              },
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 15,
+                "rate": 0.9375,
+                "interval": [
+                  0.7167126242970107,
+                  0.9888806552353576
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 15
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 14,
+                "rate": 0.875,
+                "interval": [
+                  0.639771727342413,
+                  0.9650225122567595
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 14
+                  }
+                }
+              }
+            ],
+            "trainedInformed": [
+              {
+                "difficulty": 0,
+                "n": 16,
+                "wins": 16,
+                "rate": 1,
+                "interval": [
+                  0.8063923194655637,
+                  1
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 16
+                  }
+                }
+              },
+              {
+                "difficulty": 1,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              },
+              {
+                "difficulty": 2,
+                "n": 16,
+                "wins": 0,
+                "rate": 0,
+                "interval": [
+                  0,
+                  0.1936076805344365
+                ],
+                "bySeat": {
+                  "player": {
+                    "n": 16,
+                    "wins": 0
+                  }
+                }
+              }
+            ]
+          },
+          "witnesses": [
+            {
+              "policy": "random",
+              "difficulty": 0,
+              "rate": 0.625,
+              "decline": {
+                "easier": 0,
+                "harder": 2,
+                "easierOnly": 10,
+                "harderOnly": 0,
+                "pValue": 0.001953125
+              }
+            }
+          ],
+          "competence": {
+            "informedOnly": 35,
+            "randomOnly": 0,
+            "pValue": 5.820766091346741e-11
+          },
+          "policySources": {
+            "random": "legal-random",
+            "greedy": "train-only immediate rewards",
+            "informed": "agents/informed.mjs",
+            "trainedInformed": "train-only verifier outcomes"
+          },
+          "declaredInformed": {
+            "file": "agents/informed.mjs",
+            "measurement": "curves.informed"
+          },
+          "band": [
+            0.2,
+            0.8
+          ],
+          "trainEpisodes": 48,
+          "heldoutEpisodesPerPolicyPerTier": 16,
+          "maxSteps": 600,
+          "elapsedMs": 946
+        },
+        "trustedPolicies": [
+          {
+            "policy": "informed",
+            "file": "agents/informed.mjs",
+            "hashes": {
+              "agents/informed.mjs": "d383204c787d05cbafea4ea5ff6e5dbb7b8c2b74819f961504cfb88b4ce80925",
+              "agents/policy.mjs": "de7d3b760d4b6155e30bda3e9fd9708fdc0fa45b487934dc09d13f80c971a4ea"
+            },
+            "via": "--trusted-package"
+          }
+        ],
+        "equivalence": {
+          "steps": 17,
+          "mismatchAt": -1
+        }
+      }
+    },
+    "groundTruth": {
+      "status": "PASS",
+      "summary": "every skill rule decides the outcome (informed 100%; K1 17%, K2 0%, K3 0%, K4 33%)",
+      "details": {
+        "informedWin": 1,
+        "rules": [
+          {
+            "id": "K1",
+            "statement": "Reducing a quantity in the ratio a : b (where a < b) multiplies the current value by a / b (new = old × a / b), shrinking the hero's height so they fit under low stone holes (height <= hole limit).",
+            "winWithMisconception": 0.16666666666666666,
+            "offeredIn": 0.8333333333333334,
+            "chosen": 84,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "id": "K2",
+            "statement": "Enlarging a quantity in the ratio a : b (where a > b) multiplies the current value by a / b (new = old × a / b), growing the hero tall and heavy enough to smash cracked brick walls (height >= wall requirement).",
+            "winWithMisconception": 0,
+            "offeredIn": 1,
+            "chosen": 90,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "id": "K3",
+            "statement": "Equivalent ratios (such as 2:4 = 1:2 or 6:4 = 3:2) produce the exact same scale factor, and chained ratio steps multiply consecutively (old × (a/b) × (c/d)), letting players reach exact targets within a limited Scale Charge budget.",
+            "winWithMisconception": 0,
+            "offeredIn": 1,
+            "chosen": 96,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "id": "K4",
+            "statement": "Crossing a timed closing gate of distance D in time T requires a run speed rate v >= D / T (Distance = Speed × Time); smaller hero size yields a higher run speed rate (m/s) while giant size moves slower.",
+            "winWithMisconception": 0.3333333333333333,
+            "offeredIn": 0.6666666666666666,
+            "chosen": 59,
+            "ok": true,
+            "problems": []
+          }
+        ]
+      }
+    }
+  },
+  "profile": "default",
+  "buildDigest": "sha256:4f1fc583d9228f7944a0a1da554a3651a3a0039216defc8cc9d988ddb8edcbd3",
+  "evidenceSet": {
+    "id": "browser",
+    "version": 2,
+    "buildDigest": "sha256:4f1fc583d9228f7944a0a1da554a3651a3a0039216defc8cc9d988ddb8edcbd3"
+  },
+  "reportFile": "qa/subsets/controls-launch-coreLoop-determinism-env-groundTruth/verification.json",
+  "savedFullReport": null
+}
