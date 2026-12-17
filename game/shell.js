@@ -1,4 +1,4 @@
-import { playCue } from './sound.js';
+import { playCue, setMusicTheme, setMusicEnabled, getMusicTheme, getAudioState, unlockAudio } from './sound.js';
 
 const $ = (sel) => document.querySelector(sel);
 const stage = $('#stage');
@@ -75,7 +75,9 @@ let runCounter = 0;
 let mapWalkTimer = null;
 let mapWalkInterval = null;
 let touchPadOn = typeof navigator !== 'undefined' && (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0);
-let chaser = { x: 80, catchCooldown: 0, speed: 56 };
+let userToggledPad = false;
+let currentLayout = 'desktop';
+let chaser = { x: 80, catchCooldown: 0, baseSpeed: 44, speed: 44, maxSpeed: 108, accelPerSec: 1.5 };
 let endingAnim = null;
 let interactivePlayPending = false;
 let bossShards = [];
@@ -98,7 +100,7 @@ const WORLD_GUIDES = [
     title: 'World 2 · Stormy Woods',
     sub: 'Combine ratios & outrun the Storm Beast!',
     items: [
-      { icon: '🐺', label: 'Storm Beast:', text: 'A Beast runs from the start to the finish at steady speed. Clear blocks fast to stay ahead!' },
+      { icon: '🐺', label: 'Storm Beast:', text: 'A Beast runs from start to finish and gradually speeds up! Clear blocks quickly to stay ahead.' },
       { icon: '📐', label: 'Math Rule:', text: 'Join two ratios (H : M and M : T) by matching M into H : M : T, then pick the ratio T : H.' },
       { icon: '⚡', label: 'Speed Tip:', text: 'Shorter heroes run faster (8 m/s)! Jump with Space at air blocks and press 1–4 to scale quickly.' },
     ],
@@ -236,13 +238,66 @@ function formatTime(ms) {
   return `${m}:${s}`;
 }
 
+const THEME_BY_WORLD = ['meadow', 'storm', 'kitchen', 'boss'];
+
+function syncMusic() {
+  if (!soundOn || flow === 'paused' || flow === 'ending' || flow === 'ended') {
+    setMusicEnabled(false);
+    return;
+  }
+  setMusicEnabled(true);
+  if (flow === 'ready') {
+    setMusicTheme('map');
+  } else {
+    const wId = kernel.S?.worldId ?? 0;
+    setMusicTheme(THEME_BY_WORLD[wId] || 'meadow');
+  }
+}
+
+function syncResponsiveLayout(vw, vh) {
+  let next = 'desktop';
+  if (vh > vw && vw <= 820) next = 'portrait-deck';
+  else if (vw > vh && vh <= 500) next = 'phone-land';
+
+  if (next !== currentLayout) {
+    currentLayout = next;
+    document.documentElement.dataset.layout = next;
+    const isMobileHost = next === 'portrait-deck' || next === 'phone-land';
+    const topbar = $('#mobile-topbar');
+    const deck = $('#mobile-deck');
+    const modalHost = $('#modal-host');
+    const readyEl = $('#ready');
+
+    if (isMobileHost && topbar && deck && modalHost) {
+      if (!userToggledPad) touchPadOn = true;
+      topbar.append($('#hud-strip'));
+      deck.append($('#btn-unlock-all'), $('#map-footer'), $('#objects'), $('#touch-controls'));
+      modalHost.append($('#guide'), $('#menu'), $('#end'));
+    } else if (readyEl) {
+      stage.append($('#hud-strip'), $('#touch-controls'), $('#objects'), $('#guide'), $('#menu'), $('#end'));
+      readyEl.append($('#btn-unlock-all'), $('#map-footer'));
+    }
+  }
+  return currentLayout;
+}
+
 function fitStage() {
   const vp = $('#viewport');
   const vv = window.visualViewport;
   const vw = vv ? vv.width : (vp ? vp.clientWidth : window.innerWidth);
   const vh = vv ? vv.height : (vp ? vp.clientHeight : window.innerHeight);
-  const scale = Math.min(vw / 1280, vh / 800);
-  stage.style.transform = `translate(-50%, -50%) scale(${Math.max(0.2, scale)})`;
+  const layout = syncResponsiveLayout(vw, vh);
+
+  if (layout === 'portrait-deck') {
+    const scale = Math.max(0.2, Math.min(vw / 1280, (vh * 0.48) / 800));
+    stage.style.transform = `scale(${scale})`;
+    stage.style.marginBottom = `${Math.round((scale - 1) * 800)}px`;
+  } else {
+    const scale = Math.max(0.2, Math.min(vw / 1280, vh / 800));
+    stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    stage.style.marginBottom = '';
+  }
+
   if (vp) {
     const wId = kernel.S?.worldId ?? 0;
     vp.style.backgroundColor = flow === 'ready'
@@ -318,7 +373,7 @@ function resetHeroToState(S) {
     hero.bonkCooldown = 0;
     hero.hurtFlash = 0;
     camX = Math.max(0, hero.x - 320);
-    chaser = { x: 80, catchCooldown: 0, speed: 56 };
+    chaser = { x: 80, catchCooldown: 0, baseSpeed: 44, speed: 44, maxSpeed: 108, accelPerSec: 1.5 };
   }
   endingAnim = null;
   particles = [];
@@ -954,6 +1009,23 @@ function renderUI() {
   $('#menu').hidden = flow !== 'paused';
   $('#end').hidden = flow !== 'ended';
   fitStage();
+  const isMobileHost = currentLayout === 'portrait-deck' || currentLayout === 'phone-land';
+  const topbar = $('#mobile-topbar');
+  const deck = $('#mobile-deck');
+  const modalHost = $('#modal-host');
+  const objectsEl = $('#objects');
+  const mapFooterEl = $('#map-footer');
+  const unlockBtn = $('#btn-unlock-all');
+  if (topbar) topbar.hidden = !isMobileHost || flow === 'ready';
+  if (deck) deck.hidden = !isMobileHost;
+  if (mapFooterEl) mapFooterEl.hidden = flow !== 'ready';
+  if (unlockBtn) unlockBtn.hidden = flow !== 'ready';
+  if (objectsEl) objectsEl.hidden = isMobileHost ? (flow !== 'playing' || guideOpen) : false;
+  if (modalHost) {
+    const anyModal = (flow === 'playing' && guideOpen) || flow === 'paused' || flow === 'ended';
+    modalHost.hidden = !isMobileHost || !anyModal;
+  }
+  syncMusic();
   updateDemoGuide(S);
 }
 
@@ -1511,12 +1583,14 @@ function updatePhysics(dtMs, now) {
   const targetCam = Math.max(0, hero.x - 320);
   camX += (targetCam - camX) * 0.14;
 
-  // World 2 Storm Beast Constant-Speed Run (independent of hero passing blocks)
+  // World 2 Storm Beast Gradually Accelerating Run (independent of hero passing blocks)
   if (S.worldId === 1) {
     if (chaser.catchCooldown > 0) chaser.catchCooldown -= 1;
     if (!demoOn && !query.has('fast')) {
+      const dtSec = dtMs / 1000;
+      chaser.speed = Math.min(chaser.maxSpeed, chaser.speed + chaser.accelPerSec * dtSec);
       const endX = (S.obstacles.at(-1)?.x || 520) + 320;
-      chaser.x = Math.min(endX, chaser.x + chaser.speed * (dtMs / 1000));
+      chaser.x = Math.min(endX, chaser.x + chaser.speed * dtSec);
       if (chaser.catchCooldown === 0 && Math.abs(hero.x - chaser.x) < 62 && chaser.x <= hero.x + 24) {
         interactivePlayPending = true;
         RULES.applyBeastCatch(S);
@@ -2233,7 +2307,8 @@ function drawBossArena(S, now) {
 function drawStormBeast(S, now) {
   if (!S || S.worldId !== 1) return;
   const cx = Math.round(chaser.x - camX);
-  const hop = flow === 'playing' ? Math.abs(Math.sin(now / 140)) * 10 : 0;
+  const hopPeriod = Math.max(70, 175 - (chaser.speed - chaser.baseSpeed) * 1.4);
+  const hop = flow === 'playing' && !guideOpen ? Math.abs(Math.sin(now / hopPeriod)) * 10 : 0;
   const cy = GROUND_Y - hop;
   const bh = 128;
   const aspect = sprites.monsterChaser.complete && sprites.monsterChaser.naturalHeight > 0
@@ -2242,6 +2317,7 @@ function drawStormBeast(S, now) {
 
   const rawGap = Math.round(hero.x - chaser.x);
   const absGap = Math.abs(rawGap);
+  const spd = Math.round(chaser.speed);
   const closeThreat = rawGap >= -40 && rawGap < 160;
   if (closeThreat && flow === 'playing' && !reducedMotion.matches) {
     const pulse = 0.14 + 0.14 * Math.sin(now / 90);
@@ -2262,15 +2338,16 @@ function drawStormBeast(S, now) {
     ctx.restore();
 
     drawBadge(
-      Math.max(96, cx),
+      Math.max(116, cx),
       cy - bh - 38,
-      closeThreat ? '⚠ RUN FASTER!' : `🐾 Beast ${absGap}px`,
+      closeThreat ? `⚠ RUN! ${spd}px/s` : `Beast ${absGap}px · ${spd}px/s`,
       closeThreat ? '#9e1b32' : '#fff3d1',
       closeThreat ? '#ffe0e4' : '#283652',
-      155
+      195
     );
   } else if (cx < -140 && flow === 'playing') {
-    drawBadge(138, GROUND_Y - 72, `◀ BEAST ${absGap}px`, '#dff5e3', '#1e5732', 200);
+    const fast = spd >= 75;
+    drawBadge(152, GROUND_Y - 72, `◀ BEAST ${absGap}px · ${spd}px/s`, fast ? '#7a2e16' : '#dff5e3', fast ? '#fff3d1' : '#1e5732', 240);
   }
 }
 
@@ -2597,8 +2674,13 @@ function wireEvents() {
     selectWorld(nextId, true);
     startRun(true);
   };
-  $('#btn-sound').onclick = () => { soundOn = !soundOn; renderUI(); };
-  $('#btn-pad').onclick = () => { touchPadOn = !touchPadOn; renderUI(); };
+  $('#btn-sound').onclick = () => { soundOn = !soundOn; unlockAudio(); renderUI(); };
+  $('#btn-pad').onclick = () => { userToggledPad = true; touchPadOn = !touchPadOn; renderUI(); };
+  const wakeAudio = () => { unlockAudio(); syncMusic(); };
+  window.addEventListener('pointerdown', wakeAudio, { passive: true });
+  window.addEventListener('touchstart', wakeAudio, { passive: true });
+  window.addEventListener('click', wakeAudio, { passive: true });
+  window.addEventListener('keydown', wakeAudio);
 
   function bindTouchPad(btn, keyName) {
     if (!btn) return;
@@ -2733,6 +2815,12 @@ async function boot() {
 
   selectWorld(0, false);
   window.__GA_READY__ = true;
+  window.__GA_UI__ = {
+    getChaser: () => ({ ...chaser }),
+    getMusicTheme,
+    getAudioState,
+    getLayout: () => currentLayout,
+  };
   requestAnimationFrame(drawFrame);
 }
 

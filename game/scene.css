@@ -82,14 +82,14 @@ html, body {
   color: #261a24;
   border: 3px solid #261a24;
   box-shadow: inset 0 -2px 0 #dfd0ae, 0 3px 0 #261a24;
-  padding: 6px 12px;
+  padding: 6px 13px;
   font-family: inherit;
   font-size: 18px;
   font-weight: 900;
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: 50px;
   white-space: nowrap;
 }
 
@@ -102,7 +102,12 @@ html, body {
   border-color: #a81d31;
 }
 
-.chip-btn { cursor: pointer; }
+.chip-btn {
+  cursor: pointer;
+  min-width: 56px;
+  min-height: 56px;
+  justify-content: center;
+}
 .chip-btn:hover { filter: brightness(1.05); }
 .chip-btn:active { transform: translateY(2px); }
 
@@ -124,7 +129,7 @@ html, body {
 #demo-bar {
   position: absolute;
   left: 50%;
-  top: 72px;
+  top: 80px;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -254,6 +259,7 @@ html, body {
   font-family: inherit;
   font-size: 16px;
   font-weight: 900;
+  min-height: 56px;
   padding: 8px 18px;
   cursor: pointer;
   box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 4px 0 #261a24;
@@ -667,7 +673,8 @@ html, body {
   border: 3px solid #261a24;
   background: #efe3cc;
   color: #261a24;
-  padding: 11px 22px;
+  min-height: 56px;
+  padding: 12px 24px;
   font-family: inherit;
   font-size: 17px;
   font-weight: 900;
@@ -744,4 +751,400 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .demo-focus, .demo-focus::after, #map-hero { animation: none; transition: none; }
+}
+
+/* =====================================================================
+   Responsive Mobile & Tablet Layouts (portrait-deck & phone-land)
+   ===================================================================== */
+#mobile-topbar[hidden],
+#mobile-deck[hidden],
+#modal-host[hidden],
+#objects[hidden],
+#gear-dock[hidden],
+#touch-controls[hidden],
+#map-footer[hidden],
+#btn-unlock-all[hidden] {
+  display: none !important;
+}
+
+/* Portrait Control Deck (Phone Portrait 390x844 & iPad Portrait 768x1024) */
+html[data-layout="portrait-deck"] #viewport {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: env(safe-area-inset-top) 0 0;
+}
+
+html[data-layout="portrait-deck"] #stage {
+  position: relative;
+  left: auto;
+  top: auto;
+  flex-shrink: 0;
+  transform-origin: top center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+html[data-layout="portrait-deck"] #mobile-topbar {
+  width: 100%;
+  flex-shrink: 0;
+  padding: 6px 8px;
+  background: rgba(20, 26, 36, 0.94);
+  border-bottom: 2px solid #261a24;
+  z-index: 20;
+}
+
+html[data-layout="portrait-deck"] #mobile-topbar #hud-strip {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+html[data-layout="portrait-deck"] #mobile-topbar .chip {
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 13px;
+  border-width: 2px;
+  box-shadow: 0 2px 0 #261a24;
+}
+
+html[data-layout="portrait-deck"] #mobile-topbar .hearts {
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+html[data-layout="portrait-deck"] #mobile-topbar .chip-btn {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 4px 10px;
+}
+
+html[data-layout="portrait-deck"] .map-node {
+  min-width: 206px;
+  padding: 12px 14px;
+}
+
+html[data-layout="portrait-deck"] .mn-top { font-size: 18px; }
+html[data-layout="portrait-deck"] .mn-stars { font-size: 16px; }
+
+html[data-layout="portrait-deck"] #mobile-deck {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(16, 22, 32, 0.94), rgba(12, 16, 24, 0.98));
+  z-index: 18;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck #btn-unlock-all {
+  position: static;
+  align-self: center;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 6px 14px;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck #map-footer {
+  position: static;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck .mf-title { font-size: 18px; }
+html[data-layout="portrait-deck"] #mobile-deck .mf-desc { font-size: 14px; }
+html[data-layout="portrait-deck"] #mobile-deck .mf-meta { font-size: 12px; }
+html[data-layout="portrait-deck"] #mobile-deck .mf-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+html[data-layout="portrait-deck"] #mobile-deck .mf-actions .modal-btn {
+  min-height: 50px;
+  font-size: 16px;
+  padding: 10px 12px;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck #objects {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck #gear-dock {
+  position: static;
+  transform: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck .gear-btn {
+  min-width: 0;
+  min-height: 48px;
+  font-size: 14px;
+  padding: 8px 10px;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck #ratio-dock {
+  position: static;
+  transform: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck .ratio-btn {
+  min-width: 0;
+  width: 100%;
+  height: 52px;
+  font-size: 17px;
+  padding: 0 8px;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck .go-btn {
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  height: 52px;
+  font-size: 18px;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck .ratio-key {
+  display: none;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck #touch-controls {
+  position: static;
+  width: 100%;
+  max-width: 560px;
+  margin: 2px auto 0;
+  pointer-events: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck .pad-btn {
+  min-width: 72px;
+  height: 62px;
+  font-size: 24px;
+}
+
+html[data-layout="portrait-deck"] #mobile-deck .pad-jump {
+  min-width: 130px;
+  height: 62px;
+  font-size: 19px;
+}
+
+/* Phone Landscape Native Overlay (e.g. 844x390) */
+html[data-layout="phone-land"] #mobile-topbar {
+  position: fixed;
+  top: 6px;
+  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
+  pointer-events: none;
+  z-index: 21;
+}
+
+html[data-layout="phone-land"] #mobile-topbar #hud-strip {
+  position: static;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow-x: auto;
+  align-items: center;
+}
+
+html[data-layout="phone-land"] #mobile-topbar .chip {
+  min-height: 36px;
+  font-size: 12px;
+  padding: 3px 8px;
+  pointer-events: auto;
+  border-width: 2px;
+  box-shadow: 0 2px 0 #261a24;
+}
+
+html[data-layout="phone-land"] #mobile-topbar .hearts {
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+html[data-layout="phone-land"] #mobile-topbar .chip-btn {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 13px;
+  padding: 3px 10px;
+}
+
+html[data-layout="phone-land"] #mobile-deck {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+html[data-layout="phone-land"] #mobile-deck #btn-unlock-all {
+  position: fixed;
+  top: 8px;
+  right: max(10px, env(safe-area-inset-right));
+  min-height: 44px;
+  font-size: 13px;
+  padding: 6px 12px;
+  pointer-events: auto;
+}
+
+html[data-layout="phone-land"] #mobile-deck #map-footer {
+  position: fixed;
+  left: 50%;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(94vw, 680px);
+  padding: 8px 12px;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+html[data-layout="phone-land"] #mobile-deck .mf-title { font-size: 15px; }
+html[data-layout="phone-land"] #mobile-deck .mf-desc { font-size: 12px; }
+html[data-layout="phone-land"] #mobile-deck .mf-meta { display: none; }
+html[data-layout="phone-land"] #mobile-deck .mf-actions .modal-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+html[data-layout="phone-land"] #mobile-deck #touch-controls {
+  position: fixed;
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  bottom: 58px;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+html[data-layout="phone-land"] #mobile-deck .pad-group { gap: 8px; }
+html[data-layout="phone-land"] #mobile-deck .pad-btn {
+  min-width: 52px;
+  height: 50px;
+  padding: 0 10px;
+  font-size: 20px;
+}
+html[data-layout="phone-land"] #mobile-deck .pad-jump {
+  min-width: 88px;
+  height: 50px;
+  font-size: 15px;
+}
+
+html[data-layout="phone-land"] #mobile-deck #objects {
+  position: fixed;
+  left: 50%;
+  bottom: max(6px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  max-width: calc(100vw - 16px);
+}
+
+html[data-layout="phone-land"] #mobile-deck #gear-dock {
+  position: static;
+  transform: none;
+  gap: 8px;
+}
+html[data-layout="phone-land"] #mobile-deck .gear-btn {
+  min-height: 44px;
+  font-size: 13px;
+  padding: 6px 12px;
+}
+
+html[data-layout="phone-land"] #mobile-deck #ratio-dock {
+  position: static;
+  transform: none;
+  gap: 6px;
+}
+html[data-layout="phone-land"] #mobile-deck .ratio-btn {
+  min-width: 88px;
+  height: 46px;
+  font-size: 14px;
+  padding: 0 8px;
+}
+html[data-layout="phone-land"] #mobile-deck .go-btn {
+  min-width: 88px;
+  height: 46px;
+  font-size: 14px;
+  padding: 0 10px;
+}
+html[data-layout="phone-land"] #mobile-deck .ratio-key {
+  display: none;
+}
+
+/* Native Readable Modals for Portrait & Phone Landscape */
+#modal-host {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(14, 18, 28, 0.64);
+}
+
+#modal-host .modal {
+  position: static;
+  transform: none;
+  width: min(94vw, 560px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 16px 18px;
+}
+
+#modal-host .modal h2 { font-size: 20px; }
+#modal-host .guide-sub { font-size: 14px; margin-bottom: 10px; }
+#modal-host .guide-item { font-size: 14px; padding: 8px 10px; gap: 10px; }
+#modal-host .modal-btn { min-height: 48px; font-size: 16px; padding: 10px 18px; }
+#modal-host .tally-item b { font-size: 17px; }
+#modal-host .modal-actions { flex-wrap: wrap; }
+
+@media (max-height: 450px) {
+  #modal-host {
+    padding: 6px 12px;
+  }
+  #modal-host .modal {
+    width: min(94vw, 680px);
+    max-height: 94vh;
+    padding: 10px 16px;
+  }
+  #modal-host .modal h2 { font-size: 18px; margin-bottom: 2px; }
+  #modal-host .guide-head { margin-bottom: 4px; }
+  #modal-host .guide-sub { font-size: 13px; margin-bottom: 6px; }
+  #modal-host .guide-list { gap: 5px; margin-bottom: 8px; }
+  #modal-host .guide-item { font-size: 13px; padding: 6px 10px; line-height: 1.28; }
+  #modal-host .guide-icon { font-size: 17px; width: 22px; }
+  #modal-host .modal-btn { min-height: 44px; font-size: 15px; padding: 8px 16px; }
 }
