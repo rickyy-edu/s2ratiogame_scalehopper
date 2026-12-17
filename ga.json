@@ -1,0 +1,137 @@
+{
+  "id": "scale-hopper",
+  "title": "Scale Hopper",
+  "subtitle": "Resize your hero by ratio to pass holes and smash walls!",
+  "version": "0.1.0",
+  "genre": "Platformer",
+  "domain": "Mathematics — Rate and Ratio (Hong Kong S2)",
+  "knowledgeGoal": "Enlarge and reduce a character's height using ratios (new : old = a : b) to pass through low stone holes and smash cracked brick walls, recognize equivalent ratios, and use speed rates (Distance = Speed × Time) to cross timed gates.",
+  "claims": {
+    "knowledge": true,
+    "agents": true
+  },
+  "platforms": ["desktop"],
+  "orientation": "landscape",
+  "i18n": {
+    "locales": ["en"],
+    "default": "en"
+  },
+  "art": {
+    "line": "gen",
+    "staging": {
+      "cases": [
+        { "id": "shrink-hole", "seed": 1, "prefix": [], "action": "scale-0", "actor": "hero" },
+        { "id": "pass-hole", "seed": 1, "prefix": ["scale-0"], "action": "advance", "actor": "hero" },
+        { "id": "grow-wall", "seed": 1, "prefix": ["scale-0", "advance"], "action": "scale-1", "actor": "hero" }
+      ]
+    }
+  },
+  "engine": "plain",
+  "workflow": "platformer",
+  "entry": "game/index.html",
+  "minutes": 5,
+  "viewport": { "width": 1280, "height": 800 },
+  "look": {
+    "dimension": "2d",
+    "style": "pixel",
+    "stylisation": "Sunlit 16-bit Cozy Pixel side-scrolling kingdom with brick walls, mossy stone arches, and an original scaling red-capped pixel hero.",
+    "palette": ["#7cc6e8", "#fff9eb", "#5da657", "#c45b3b", "#7d7985", "#261a24", "#d93b48", "#e8b931", "#fbf6e9"],
+    "camera": "Side-scrolling 2D platformer camera tracking the hero from left to right across the meadow course.",
+    "conceit": "Cozy Pixel"
+  },
+  "style": { "source": "project" },
+  "onboarding": { "firstAction": "scale-0" },
+  "runCard": {
+    "copy": {
+      "en": {
+        "title": "Scale Hopper",
+        "description": "Enlarge and reduce your hero's height by ratio to slip under stone holes, smash cracked brick walls, and beat timed speed gates.",
+        "success": "Stages cleared",
+        "policies": {
+          "random": "Picks a random ratio or runs straight into obstacles.",
+          "informed": "Computes exact multiplicative ratio chains to satisfy each hole height, wall threshold, and gate speed rate."
+        }
+      }
+    }
+  },
+  "firstlook": {
+    "en": {
+      "about": "A Cozy Pixel side-scrolling platformer where you resize your hero by ratio.",
+      "goal": "Shrink to pass under stone holes, grow giant to smash brick walls, and reach the flag.",
+      "firstAction": "Click a ratio button such as 1:2 to shrink your hero to fit under the stone hole.",
+      "confirmed": "Your hero shrunk to 30 cm so they fit under the stone archway.",
+      "nextAction": "Run right (Arrow key or Go) to pass through the hole, then grow by ratio to smash the brick wall."
+    }
+  },
+  "anim": {
+    "cases": [
+      { "id": "shrink-first", "seed": 1, "prefix": [], "action": "scale-0" },
+      { "id": "advance-hole", "seed": 1, "prefix": ["scale-0"], "action": "advance" },
+      { "id": "grow-giant", "seed": 1, "prefix": ["scale-0", "advance"], "action": "scale-1" }
+    ]
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "properties": {
+        "index": { "type": "integer" },
+        "good": { "type": "integer" },
+        "bad": { "type": "integer" },
+        "target": { "type": "integer" },
+        "height": { "type": "integer" },
+        "speed": { "type": "integer" },
+        "hearts": { "type": "integer" },
+        "charges": { "type": "integer" },
+        "coins": { "type": "integer" },
+        "obstacleType": { "type": "integer" },
+        "obstacleReq": { "type": "integer" },
+        "airExact": { "type": "integer" },
+        "gateDist": { "type": "integer" },
+        "gateTime": { "type": "integer" },
+        "ratios": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "actionSpace": {
+      "scale-0": {},
+      "scale-1": {},
+      "scale-2": {},
+      "scale-3": {},
+      "toggle-gear": {},
+      "advance": {},
+      "wait": {}
+    },
+    "seats": { "mode": "turn", "ids": ["player"] },
+    "tasks": {
+      "difficulties": [0, 1, 2],
+      "defaultDifficulty": 1,
+      "scenarios": ["solo"],
+      "splits": {
+        "train": { "from": 100000, "to": 199999 },
+        "heldout": { "from": 400000, "to": 499999 },
+        "showcase": { "from": 700000, "to": 709999 }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "ratio-size-platforming",
+        "description": "Chain enlargement, reduction, and equivalent ratios within a charge budget to clear holes, brick walls, and timed speed gates on unseen courses.",
+        "eval": {
+          "split": "heldout",
+          "scenario": "solo",
+          "metrics": ["verified success", "chargesLeft", "coins"]
+        },
+        "leakCheck": "Change unrevealed future obstacles and RNG while keeping the visible obstacle and hero state identical."
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Mathematics, rate and ratio\n[clarify reply]\n4A: Cozy Pixel (cozy-pixel)\n5C: English only, desktop browser (mouse/keyboard)\n[audience & readability]\nYes, the style is good. But the readability is not good since there are too many words.\nthe words are still a bit too much\nthe players are Hong Kong S2 students, make sure that the english words are easy for them to understand\nthe instruction is unclear. Might have to let students run a demo first to be familiar with the buttons. Also, half of the screen is not shown\n[mechanic pivot]\nFor the mechanism, can it be adjusting the size of a character (let's say Mario from the Super mario bros) by ratio. The player will have to adjust the ratio to enlarge or reduce the size to pass through the whole or big enough to break the walls\n[pivot reply]\nA1: Real-time Mario-style platformer — move & jump (Arrow keys / WASD + Space) and press ratio buttons (1:2, 2:1, 3:2, 2:3) to shrink through holes and grow giant to smash walls\nA2: Replace Tint & Steep with this new platformer",
+  "ruleSources": [
+    {
+      "id": "hk-edb-s2-rr",
+      "publisher": "Education Bureau, Hong Kong Special Administrative Region (Mathematics Curriculum S1–S3)",
+      "url": "https://www.edb.gov.hk/en/curriculum-development/kla/ma/curr/index2.html",
+      "version": "2020 Supplement",
+      "summary": "Hong Kong Secondary 2 Mathematics Learning Unit 'Rate and Ratio': understanding rates and ratios, enlarging and reducing quantities in a given ratio (new : old = a : b), simplifying equivalent ratios, and solving speed/rate problems (Distance = Speed × Time).",
+      "scope": "public"
+    },
+    {
+      "id": "ccssm-6rp",
+      "publisher": "National Governors Association Center for Best Practices & Council of Chief State School Officers",
+      "url": "https://www.thecorestandards.org/Math/Content/6/RP/",
+      "version": "2010",
+      "summary": "Ratios and Proportional Relationships: equivalent ratios, multiplicative scaling, and unit rates.",
+      "scope": "public"
+    },
+    {
+      "id": "lamon-2012",
+      "publisher": "Routledge (Susan J. Lamon)",
+      "url": "https://www.routledge.com/Teaching-Fractions-and-Ratios-for-Understanding-Essential-Content-Knowledge/Lamon/p/book/9780415886123",
+      "version": "3rd Edition, 2012",
+      "summary": "Proportional reasoning misconceptions: reversing reduction/enlargement ratio order (a:b vs b:a), additive vs multiplicative scaling, and confusing ratio direction under chained transformations.",
+      "scope": "public"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "For the mechanism, can it be adjusting the size of a character (let's say Mario from the Super mario bros) by ratio. The player will have to adjust the ratio to enlarge or reduce the size to pass through the whole or big enough to break the walls",
+      "text": "Side-scrolling platformer where the player scales an original hero's height up or down by ratio (a:b) so the hero fits through narrow stone holes and grows tall/heavy enough to smash cracked brick walls.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "A1: Real-time Mario-style platformer — move & jump (Arrow keys / WASD + Space) and press ratio buttons (1:2, 2:1, 3:2, 2:3) to shrink through holes and grow giant to smash walls",
+      "text": "Supports real-time running and jumping with Arrow keys / WASD + Space plus clickable and hotkeyed (1–4) ratio scaling buttons.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "4A: Cozy Pixel (cozy-pixel)",
+      "text": "Cozy Pixel art direction with warm sunlit pixel hills, brick castle walls, narrow stone arches, flying brick particles, and clear visual size rulers.",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "the players are Hong Kong S2 students, make sure that the english words are easy for them to understand",
+      "text": "Minimal/zero words during gameplay and simple everyday Hong Kong S2 school English on Start, Demo, Pause, and Result screens.",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "the instruction is unclear. Might have to let students run a demo first to be familiar with the buttons. Also, half of the screen is not shown",
+      "text": "Includes a hands-on interactive demo across the opening hole and brick wall, and scales 100% cleanly to fit any browser window or half-screen pane without clipping.",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "5C: English only, desktop browser (mouse/keyboard)",
+      "text": "Ships in English (en) for desktop browsers (1280×800 logical stage) with full keyboard and mouse support.",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R7",
+      "source": "domain",
+      "text": "Reduction by ratio (K1): scaling height by a:b with a < b multiplies height by a/b to pass low stone holes (<= max height); reversing the ratio (b:a) grows the hero and causes a visible bonk.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R8",
+      "source": "domain",
+      "text": "Enlargement by ratio (K2): scaling height by a:b with a > b multiplies height by a/b to reach wall-smash height (>= min height) and shatter cracked brick walls.",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R9",
+      "source": "domain",
+      "text": "Equivalent & chained ratios (K3) and speed rate (K4): students chain ratio steps within a charge budget (including equivalent forms like 2:4 = 1:2) and use faster small-size run rate (m/s) to beat timed closing gates (Distance = Speed × Time).",
+      "check": { "kind": "play" }
+    }
+  ]
+}
